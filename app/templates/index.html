@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ app_name }}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡️ {{ app_name }}</h1>
+    <p class="subtitle">Gestion intelligente du disque — nettoyage et sécurité</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Lancer un scan</h2>
+      <form id="scan-form">
+        <input type="text" id="scan-path" placeholder="/home/utilisateur" required />
+        <button type="submit">Scanner</button>
+      </form>
+      <div id="scan-status"></div>
+    </section>
+
+    <section class="summary-grid" id="summary-grid"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Fichiers détectés</h2>
+        <div class="actions-inline">
+          <select id="classification-filter">
+            <option value="">Toutes les classifications</option>
+            <option value="temp">Temporaire / cache</option>
+            <option value="stale_download">Téléchargement obsolète</option>
+            <option value="duplicate">Doublon</option>
+            <option value="large">Volumineux</option>
+            <option value="old">Ancien</option>
+            <option value="large_old">Volumineux + ancien</option>
+          </select>
+          <button id="explain-btn">Expliquer avec l'IA</button>
+        </div>
+      </div>
+      <table id="files-table">
+        <thead>
+          <tr>
+            <th>Chemin</th><th>Taille</th><th>Classification</th><th>Raisons</th>
+            <th>Explication IA</th><th>Recommandation</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Liens/pages suspects</h2>
+        <button id="security-scan-btn">Scanner la sécurité</button>
+      </div>
+      <table id="links-table">
+        <thead>
+          <tr><th>URL</th><th>Domaine</th><th>Risque</th><th>Raisons</th><th>Fichier source</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Système (Ubuntu)</h2>
+      <button id="apt-preview-btn">Prévisualiser apt autoremove</button>
+      <div id="apt-preview"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

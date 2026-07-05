@@ -1,0 +1,3 @@
+# Un domaine par ligne. Alimenté manuellement ou par un flux de threat intel externe.
+# Exemple :
+# malware-exemple.com
